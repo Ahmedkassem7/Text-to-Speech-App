@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog to Voice - Professional Text to Speech Converter</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <section class="converter-section">
+        <div class="container">
+            <div class="converter-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-edit"></i> Create Your Voice Content</h2>
+                    <p>Paste your article, blog post, or marketing content below</p>
+                </div>
+
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="text-input">Your Content</label>
+                        <textarea id="text-input"
+                            placeholder="Paste your blog post, article, or marketing content here...&#10;&#10;Example:&#10;Welcome to our revolutionary new product launch! Today, we're excited to introduce a solution that will transform how you work..."
+                            maxlength="5000"></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span>/5000 characters
+                        </div>
+                    </div>
+
+                    <div class="voice-options">
+                        <label for="voice-select">Choose Voice</label>
+                        <select id="voice-select">
+                            <option value="21m00Tcm4TlvDq8ikWAM">Sarah (Professional Female)</option>
+                            <option value="AZnzlk1XvdvUeBnXmlld">Mike (Professional Male)</option>
+                            <option value="EXAVITQu4vr4xnSDxMaL">Emma (Warm Female)</option>
+                            <option value="ErXwobaYiN019PkySvjV">David (Deep Male)</option>
+                            <option value="MF3mGyEYCl7XYWbV9V6O">Lisa (Energetic Female)</option>
+                            <option value="TxGEqnHWrfWFTfGW9XjX">Alex (Friendly Male)</option>
+                        </select>
+                    </div>
+
+                    <div class="speed-control">
+                        <label for="speed-slider">Speaking Speed</label>
+                        <div class="slider-container">
+                            <input type="range" id="speed-slider" min="0.5" max="2" step="0.1" value="1">
+                            <span id="speed-value">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="generate-btn">
+                    <i class="fas fa-magic"></i>
+                    <span class="btn-text">Generate Voice Recording</span>
+                    <div class="btn-loader">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Generating...</span>
+                    </div>
+                </button>
+
+                <div id="audio-output" class="audio-output"></div>
+            </div>
+        </div>
+    </section>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+
+</html>
